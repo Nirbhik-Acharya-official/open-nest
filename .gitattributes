@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+# A blank context line in a unified diff starts with one space.
+*.patch text eol=lf whitespace=-blank-at-eol
+*.png binary
+*.gif binary
+*.webp binary
+*.mp4 binary

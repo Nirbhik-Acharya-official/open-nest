@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OpenNest — Home Assistant</title>
+  <link rel="icon" href="/assets/opennest-logo.png">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/panel.js"></script>
+  <script defer src="/browser.js"></script>
+  <link rel="stylesheet" href="/companion.css">
+  <script type="module" src="/companion.js"></script>
+</head>
+<body __PANEL_CONFIG__>
+  <main id="bench">
+    <header>
+      <div class="brand">
+        <span class="brand-mark"><img src="/assets/opennest-logo.png" alt=""></span>
+        <div><p class="eyebrow">HOME ASSISTANT</p><h1>OpenNest</h1></div>
+      </div>
+      <span id="panel-label" class="mode"></span>
+    </header>
+    <div class="instruments">
+      <section aria-labelledby="touch-heading" class="touch">
+        <div class="section-heading">
+          <div class="touch-heading"><h2 id="touch-heading">Touchscreen</h2><p>Tap each target to check the panel.</p></div>
+          <div id="browser-tabs" role="group" aria-label="Switch apps" hidden>
+            <button type="button" data-app="web" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Web
+            </button>
+            <button type="button" data-app="youtube" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>YouTube
+            </button>
+            <button type="button" data-app="spotify" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6.5 9q6-2 11.5 1M7.5 12q5-1.7 9.5 1M8 15q4-1.4 8 1"/></svg>Spotify
+            </button>
+          </div>
+          <button id="browser-engine" class="readout" type="button" hidden></button>
+          <span id="touch-count" class="readout" aria-live="polite">0 / 5</span>
+        </div>
+        <div class="targets" aria-label="Touch targets">
+          <button class="target" id="top-left" aria-label="Top left" aria-pressed="false">↖</button>
+          <button class="target" id="top-right" aria-label="Top right" aria-pressed="false">↗</button>
+          <button class="target" id="center" aria-label="Center" aria-pressed="false">⊙</button>
+          <button class="target" id="bottom-left" aria-label="Bottom left" aria-pressed="false">↙</button>
+          <button class="target" id="bottom-right" aria-label="Bottom right" aria-pressed="false">↘</button>
+          <div class="companion-track">
+            <div class="companion-zone">
+              <button id="companion-pet" aria-label="Greet companion"><canvas width="192" height="208"></canvas></button>
+            </div>
+            <span id="companion-state" hidden></span>
+          </div>
+        </div>
+        <div id="shared-browser" hidden>
+          <div id="browser-viewport">
+            <div id="browser-frame">
+              <img id="browser-image" alt="Shared browser viewport" draggable="false">
+              <span id="browser-pointer" hidden aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <form id="browser-form" hidden>
+          <button id="browser-back" class="secondary" type="button" aria-label="Back" title="Previous page in this app" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <input id="browser-url" aria-label="Browser address" placeholder="Search the web or enter an address" autocomplete="off" spellcheck="false" required>
+          <button class="primary" type="submit">Open</button>
+          <button id="browser-close" class="secondary" type="button" aria-label="Close browser" title="Close all three apps" hidden>Close all</button>
+        </form>
+        <p id="browser-status" role="status" hidden></p>
+        <div class="touch-actions">
+          <button id="reset" class="secondary">Reset targets</button>
+          <div class="companion-controls">
+            <button class="secondary" id="companion-settings">Companion settings</button>
+            <button class="secondary" id="companion-demo" aria-pressed="false">Play demo</button>
+          </div>
+        </div>
+        <dialog id="companion-dialog" aria-labelledby="companion-title">
+          <form method="dialog" class="companion-heading">
+            <h2 id="companion-title">Companion settings</h2>
+            <button class="secondary" autofocus>Close</button>
+          </form>
+          <label id="companion-corner-setting">
+            Screen corner
+            <select id="companion-corner"><option value="right">Bottom right</option><option value="left">Bottom left</option></select>
+          </label>
+          <details open>
+            <summary>Import a Codex pet</summary>
+            <label>Pet folder <input type="file" id="companion-folder" webkitdirectory></label>
+            <label>ZIP package <input type="file" id="companion-zip" accept=".zip,application/zip"></label>
+            <button type="button" class="secondary" id="companion-sample">Preview sample pet</button>
+          </details>
+          <details>
+            <summary>Generate a pet</summary>
+            <p id="generator-availability"></p>
+            <form id="generator-form">
+              <label>Description <textarea id="generator-description" maxlength="600" rows="2"></textarea></label>
+              <label>Style <input id="generator-style" maxlength="100" value="clean cartoon"></label>
+              <label>Reference picture <input id="generator-picture" type="file" accept="image/png,image/jpeg,image/webp"></label>
+              <button class="primary" id="generator-submit">Generate four looks</button>
+            </form>
+            <div id="generator-candidates" hidden aria-label="Choose a look"></div>
+          </details>
+          <p id="companion-message" role="status"></p>
+          <div id="companion-preview" hidden>
+            <canvas width="192" height="208" role="img" aria-label="Animated pet preview"></canvas>
+            <div>
+              <p id="companion-name"></p>
+              <p id="companion-description"></p>
+              <label>Preview animation <select id="companion-preview-state"></select></label>
+              <button class="primary" id="companion-use">Use this pet</button>
+              <button class="secondary" id="companion-export">Download ZIP</button>
+            </div>
+          </div>
+        </dialog>
+      </section>
+      <div class="controls">
+        <section class="voice" aria-labelledby="voice-heading">
+          <div class="section-heading">
+            <h2 id="voice-heading">Voice controls</h2>
+            <span id="mic-status" class="readout" aria-live="polite">Mic offline</span>
+          </div>
+          <div class="voice-prompt">
+            <p class="eyebrow">WAKE WORD</p>
+            <p class="wake-phrase">“Open Nest”</p>
+            <p id="voice-hint">Try a command below without a microphone.</p>
+          </div>
+          <form id="command-form" hidden>
+            <input id="command-text" aria-label="Try a voice command" placeholder="Search Wikipedia for Mars" maxlength="500" autocomplete="off" required>
+            <button type="submit" class="primary">Run</button>
+          </form>
+        </section>
+        <section aria-labelledby="speaker-heading" class="speaker">
+          <div class="section-heading">
+            <div><h2 id="speaker-heading">Speaker</h2><p id="sound-status" aria-live="polite">Test tone muted</p></div>
+            <svg aria-hidden="true" class="speaker-icon" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></svg>
+          </div>
+          <div class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button id="mute" class="secondary" aria-pressed="true">Unmute speaker</button>
+          <button id="play" class="primary">Play test tone</button>
+          <audio id="tone" src="/tone.wav" preload="auto" muted></audio>
+        </section>
+      </div>
+    </div>
+    <footer><span id="resolution"></span><span>7-inch panel</span></footer>
+  </main>
+</body>
+</html>

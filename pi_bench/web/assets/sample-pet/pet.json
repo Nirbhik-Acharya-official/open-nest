@@ -1,0 +1,6 @@
+{
+  "id": "pip",
+  "displayName": "Pip",
+  "description": "A small mint-green home assistant robot.",
+  "spritesheetPath": "spritesheet.webp"
+}

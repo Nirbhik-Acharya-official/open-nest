@@ -1,0 +1,31 @@
+diff --git a/system/main.c b/system/main.c
+--- a/system/main.c
++++ b/system/main.c
+@@ -28,6 +28,7 @@
+ #include "qemu/osdep.h"
+ #include "qemu-main.h"
+ #include "qemu/main-loop.h"
++#include "system/qtest.h"
+ #include "system/replay.h"
+ #include "system/system.h"
+ 
+@@ -90,4 +91,19 @@ int main(int argc, char **argv)
+     bql_unlock();
+     replay_mutex_unlock();
+ 
++#ifdef CONFIG_DARWIN
++    /* The Pi lab's headless qtests need no Darwin UI loop. Keep the
++     * test event loop on the same thread as qemu_init(), which processes
++     * the test's explicit -seed option.
++     */
++    if (qtest_enabled() && g_getenv("PI_BENCH_QTEST_MAIN_THREAD") &&
++        qemu_main == os_darwin_cfrunloop_main) {
++        for (int i = 1; i < argc; i++) {
++            if (g_str_equal(argv[i], "-seed")) {
++                qemu_main = NULL;
++                break;
++            }
++        }
++    }
++#endif
+     if (qemu_main) {

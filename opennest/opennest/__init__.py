@@ -1,0 +1,1 @@
+"""Headless Open Nest assistant."""
