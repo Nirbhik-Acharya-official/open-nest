@@ -53,7 +53,7 @@ The test tone starts muted. Use **Unmute speaker** and **Play test tone** for an
 
 ## Companion
 
-Use `--show-companion` for Pip. Tap the pet to wave, or choose **Play demo** to cycle through nine states. A voice turn can show **Listening**, **Thinking**, **Using a tool**, **Replying**, **Done**, or **Couldn’t finish**. Direct commands can pass through some of these very quickly.
+Use `--show-companion` for Pumpy (the bundled Codex pet). Tap the pet to wave, or choose **Play demo** to cycle through nine states. A voice turn can show **Listening**, **Thinking**, **Using a tool**, **Replying**, **Done**, or **Couldn’t finish**. Direct commands can pass through some of these very quickly.
 
 Open **Companion settings** to preview and import a compatible pet. Start with a particular ZIP by running the following command.
 
@@ -61,7 +61,7 @@ Open **Companion settings** to preview and import a compatible pet. Start with a
 uv run --locked opennest-panel --companion-package /path/to/pet.zip
 ```
 
-The package needs a `pet.json` manifest and one transparent `spritesheet.webp` or `spritesheet.png`. See [Pip's manifest](../pi_bench/web/assets/sample-pet/pet.json). Each cell is 192 × 208 pixels. Version 1 uses eight columns and nine rows. Version 2 uses eleven rows and `"spriteVersionNumber": 2`. Keep unused cells transparent and the ZIP under 8 MiB. Imported pets are saved in the panel browser’s local storage. A startup ZIP takes priority.
+The package needs a `pet.json` manifest and one transparent `spritesheet.webp` or `spritesheet.png`. See [Pumpy's manifest](../pi_bench/web/assets/sample-pet/pet.json). Each cell is 192 × 208 pixels. Version 1 uses eight columns and nine rows. Version 2 uses eleven rows and `"spriteVersionNumber": 2`. Keep unused cells transparent and the ZIP under 8 MiB. Imported pets are saved in the panel browser’s local storage. A startup ZIP takes priority.
 
 <details>
 <summary>Optional local pet generation on Apple silicon</summary>

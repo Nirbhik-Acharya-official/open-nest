@@ -25,8 +25,9 @@ PANEL_WIDTH, PANEL_HEIGHT = SIZES["original"]
 PANEL_VIEWPORT = {"width": PANEL_WIDTH, "height": PANEL_HEIGHT}
 
 
-def package(version=1, prefix=""):
+def package(version=1, prefix="", pet_id="test-pet"):
     manifest = json.loads((SAMPLE / "pet.json").read_text())
+    manifest["id"] = pet_id
     manifest["displayName"] = f"Pip v{version}"
     with Image.open(SAMPLE / "spritesheet.webp") as source:
         atlas = Image.new("RGBA", (1536, 1872 if version == 1 else 2288))
@@ -113,7 +114,7 @@ def test_companion_panel():
         )
         expect(page.get_by_role("status")).to_have_text("Unsafe path in ZIP.")
         page.locator("#companion-folder").set_input_files(SAMPLE)
-        expect(page.locator("#companion-name")).to_have_text("Pip")
+        expect(page.locator("#companion-name")).to_have_text("Pumpy")
         page.get_by_role("button", name="Use this pet").click()
         settings.click()
         page.locator("#companion-zip").set_input_files(

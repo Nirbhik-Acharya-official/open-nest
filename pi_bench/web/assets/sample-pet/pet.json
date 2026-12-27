@@ -1,6 +1,7 @@
 {
-  "id": "pip",
-  "displayName": "Pip",
-  "description": "A small mint-green home assistant robot.",
-  "spritesheetPath": "spritesheet.webp"
+  "id": "pumpy",
+  "displayName": "Pumpy",
+  "description": "A blue PumpBTC penguin mascot hatch-pet with a backwards cap.",
+  "spritesheetPath": "spritesheet.webp",
+  "kind": "creature"
 }

@@ -32,7 +32,7 @@ uv run --locked --extra voice opennest-listen \
 ```
 
 1. Wait for **Mic active** on the panel. It means the listener is receiving microphone buffers. The app does not measure whether your voice is loud enough.
-2. Say **“Open Nest”**. Look for Pip's listening pose. Finish your request within five seconds, or speak it in one phrase with the wake word.
+2. Say **“Open Nest”**. Look for Pumpy's listening pose. Finish your request within five seconds, or speak it in one phrase with the wake word.
 3. Try **“Open Nest, search Wikipedia for Mars.”** You should see the page and hear a short reply. Say **“Hey Open Nest, scroll down.”**
 4. Use **“Open Nest, pause YouTube”** for a player. **“Open Nest, stop”** interrupts an assistant turn. Press Ctrl+C in the listener terminal to turn off the microphone.
 

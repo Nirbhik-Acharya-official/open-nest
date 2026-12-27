@@ -5,7 +5,7 @@
 **A voice assistant with a touchscreen you can watch and control.**
 
 Ask for a page, search for a video, or pause a player while you read.<br>
-Pip, the little robot on the screen, shows when OpenNest is listening, thinking, or replying.
+Pumpy, the Codex pet on the screen, shows when OpenNest is listening, thinking, or replying.
 
 [Quick start](#quick-start) · [Voice setup](docs/voice.md) · [Panel & MCP](docs/panel.md) · [Raspberry Pi lab](docs/raspberry-pi.md)
 
@@ -15,14 +15,14 @@ Pip, the little robot on the screen, shows when OpenNest is listening, thinking,
 
 </div>
 
-The preview shows highlights from the virtual 1024 × 600 panel. The full walkthrough uses synthetic requests fed through Vosk, real searches, and OpenNest’s spoken replies. The second recording is silent and shows all five touch targets, the muted tone test, and Pip’s animations.
+The preview shows highlights from the virtual 1024 × 600 panel. The full walkthrough uses synthetic requests fed through Vosk, real searches, and OpenNest’s spoken replies. The second recording is silent and shows all five touch targets, the muted tone test, and the companion pet’s animations.
 
 ## Quick start
 
 Use macOS or Linux with [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.11 or newer. You can try the panel without a microphone, a Raspberry Pi, or an API key.
 
 ```sh
-git clone https://github.com/Nirbhik-Acharya-official/super-intelegent-home-assistant.git OpenNest
+git clone https://github.com/Nirbhik-Acharya-official/open-nest.git OpenNest
 cd OpenNest
 uv sync --locked
 uv run --locked playwright install chromium
@@ -63,9 +63,9 @@ Switching to Web keeps audio playing. Switching between players pauses the previ
 
 ## The test panel
 
-[![OpenNest home screen with Pip, five touch targets, voice controls, and the speaker test](docs/media/panel.png)](docs/media/panel.png)
+[![OpenNest home screen with companion pet, five touch targets, voice controls, and the speaker test](docs/media/panel.png)](docs/media/panel.png)
 
-Tap Pip to wave or choose **Play demo** to see all nine states. **Companion settings** imports a compatible pet ZIP. The speaker controls affect the test tone only. Media and voice use the host’s audio output.
+Tap Pumpy to wave or choose **Play demo** to see all nine states. **Companion settings** imports a compatible pet ZIP. The speaker controls affect the test tone only. Media and voice use the host’s audio output.
 
 ## Build and verify
 

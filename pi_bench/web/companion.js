@@ -113,6 +113,7 @@ function showPreview(data) {
   $("companion-preview").hidden = false;
   $("companion-name").textContent = data.manifest.displayName;
   $("companion-description").textContent = data.manifest.description;
+  $("companion-corner-setting").hidden = data.manifest.id === "pumpy";
   previewSprite.play(data, $("companion-preview-state").value);
   if (dialog.open) $("companion-preview").scrollIntoView({ block: "nearest" });
 }
@@ -338,7 +339,10 @@ async function start() {
     dialog.showModal();
     if (preview) showPreview(preview);
   };
-  dialog.addEventListener("close", () => previewSprite.stop());
+  dialog.addEventListener("close", () => {
+    previewSprite.stop();
+    $("companion-corner-setting").hidden = pet?.manifest.id === "pumpy";
+  });
   $("companion-preview-state").onchange = () => preview && showPreview(preview);
   $("companion-demo").onclick = () => demo ? stopDemo() : playDemo();
   petButton.onclick = () => {
@@ -350,7 +354,6 @@ async function start() {
     }, 900);
   };
   cornerSelect.onchange = () => {
-    if (track.dataset.motion === "bounded") return;
     if (demo) stopDemo();
     const previous = corner;
     corner = cornerSelect.value;
@@ -359,6 +362,7 @@ async function start() {
     } catch {
       message.textContent = "The corner could not be saved.";
     }
+    if (track.dataset.motion === "bounded") return;
     moveBetweenCorners(corner, previous);
     if (movement?.playState === "running") {
       showState("running-" + corner);
